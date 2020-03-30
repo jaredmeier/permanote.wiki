@@ -17,6 +17,20 @@
 * Has many `tags` through `notes`
 
 
+## `notebooks`
+| column  |  type | details |
+|---|---|---|
+| id | integer | not null, primary key |
+| name | string | not null, unique, indexed |
+| author_id | integer | not null, indexed, foreign key |
+| created_at | datetime | |
+| updated_at | datetime | |
+
+* index on `name, unique: true`
+* index on `author_id`
+* `author_id` references `users`
+
+
 ## `notes`
 | column  |  type | details |
 |---|---|---|
@@ -31,29 +45,27 @@
 * index on `notebook_id`
 * `notebook_id` references `notebooks`
 
-## `notebooks`
-| column  |  type | details |
-|---|---|---|
-| id | integer | not null, primary key |
-| name | string | not null, unique, indexed |
-| author_id | integer | not null, indexed, foreign key |
-| created_at | datetime | |
-| updated_at | datetime | |
-
-* index on `name, unique: true`
-* index on `author_id`
-* `author_id` references `users`
-
 ## `tags`
 | column  |  type | details |
 |---|---|---|
 | id | integer | not null, primary key |
 | name | string | not null, indexed |
 | author_id | integer | not null, indexed, foreign key |
-| note_id | integer | not null, indexed, foreign key |
 | created_at | datetime | |
 | updated_at | datetime | |
 
 * index on `[name, author_id], unique: true`
-* index on `note_id`
 * `note_id` references `notes`
+
+## `note_tags`
+| column  |  type | details |
+|---|---|---|
+| id | integer | not null, primary key |
+| note_id | integer | not null, indexed, foreign key |
+| tag_id | integer | not null, indexed, foreign key |
+| created_at | datetime | |
+| updated_at | datetime | |
+
+* index on `[note_id, tag_id], unique: true`
+* `note_id` references `notes`
+* `tag_id` references `tags`
