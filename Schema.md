@@ -3,32 +3,38 @@
 ## Users
 | column  |  type | details |
 |---|---|---|
-| id  | integer  |  primary key |
+| id  | integer  |  not null, primary key |
 | username  | string  | not null, unique, indexed  |
-| password_digest | string | not null
-| session_token | string | not null, unique, indexed
+| password_digest | string | not null |
+| session_token | string | not null, unique, indexed |
+| created_at | datetime | |
+| updated_at | datetime | |
 
-Has many notebooks
-Has many notes
+* Has many notebooks
+* Has many notes through notebooks
 
 ## Notes
 | column  |  type | details |
 |---|---|---|
-| id  | integer  |  primary key |
+| id  | integer  |  not null, primary key |
 | title | string  | not null, unique, indexed  |
-| body | string | not null
-| author_id | integer | not null, indexed, foreign key
-| notebook_id | integer | indexed, foreign_key
+| body | string | not null | |
+| notebook_id | integer | not null, indexed, foreign key |
+| created_at | datetime | |
+| updated_at | datetime | |
 
-Belongs to user
-Belongs to notebook
-Has many tags
+* `notebook_id` references notebooks
 
 ## Notebooks
 | column  |  type | details |
 |---|---|---|
-| id  | integer  |  primary key |
-| author_id | integer | not null, unique, indexed  |
+| id  | integer  |  not null, primary key |
+| name  | string  |  not null, unique, indexed |
+| author_id | integer | not null, indexed, foreign key  |
+| created_at | datetime | |
+| updated_at | datetime | |
+
+* `author_id` references users
 
 Belongs to user
 Notebook has many notes
@@ -36,7 +42,11 @@ Notebook has many notes
 ## Tags
 | column  |  type | details |
 |---|---|---|
-| id  | integer  |  primary key |
-| username  | string  | not null, unique, indexed  |
+| id  | integer  |  not null, primary key |
+| name  | string  |  not null, unique, indexed |
+| author_id | integer | not null, indexed, foreign key |
+| note_id  | integer  | not null, indexed, foreign key |
+| created_at | datetime | |
+| updated_at | datetime | |
 
-Belongs to note
+note_id references notes
