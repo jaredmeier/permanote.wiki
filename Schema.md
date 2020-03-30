@@ -55,7 +55,7 @@
 | updated_at | datetime | |
 
 * index on `[name, author_id], unique: true`
-* `note_id` references `notes`
+* `author_id` references `users`
 
 ## `note_tags`
 | column  |  type | details |
