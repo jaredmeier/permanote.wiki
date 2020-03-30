@@ -10,8 +10,8 @@
 | created_at | datetime | |
 | updated_at | datetime | |
 
-* Has many notebooks
-* Has many notes through notebooks
+* Has many `notes` through `notebooks`
+
 
 ## `notes`
 | column  |  type | details |
@@ -36,9 +36,6 @@
 
 * `author_id` references users
 
-Belongs to user
-Notebook has many notes
-
 ## `tags`
 | column  |  type | details |
 |---|---|---|
@@ -49,4 +46,4 @@ Notebook has many notes
 | created_at | datetime | |
 | updated_at | datetime | |
 
-note_id references notes
+* `note_id` references notes
