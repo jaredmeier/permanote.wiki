@@ -48,11 +48,12 @@
 | column  |  type | details |
 |---|---|---|
 | id | integer | not null, primary key |
-| name | string | not null, unique, indexed |
+| name | string | not null, indexed |
+| author_id | integer | not null, indexed, foreign key |
 | note_id | integer | not null, indexed, foreign key |
 | created_at | datetime | |
 | updated_at | datetime | |
 
-* index on `name, unique: true`
+* index on `[name, author_id], unique: true`
 * index on `note_id`
 * `note_id` references `notes`
