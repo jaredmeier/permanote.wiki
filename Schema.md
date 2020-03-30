@@ -10,8 +10,8 @@
 | created_at | datetime | |
 | updated_at | datetime | |
 
-* index on `username`, `unique: true`
-* index `session_token`, `unique: true`
+* index on `username, unique: true`
+* index `session_token, unique: true`
 
 * Has many `notes` through `notebooks`
 * Has many `tags` through `notes`
@@ -21,15 +21,14 @@
 | column  |  type | details |
 |---|---|---|
 | id | integer | not null, primary key |
-| title | string | not null, unique, indexed  |
+| title | string | not null, indexed  |
 | body | string | not null | |
 | notebook_id | integer | not null, indexed, foreign key |
 | created_at | datetime | |
 | updated_at | datetime | |
 
-* index on title, unique: true
-* index on notebook_id
-* index on [title, notebook_id], unique: true
+* index on `title` [not unique because Evernote lets you create multiple notes with same title]
+* index on `notebook_id`
 * `notebook_id` references `notebooks`
 
 ## `notebooks`
@@ -37,10 +36,12 @@
 |---|---|---|
 | id | integer | not null, primary key |
 | name | string | not null, unique, indexed |
-| author_id | integer | not null, indexed, foreign key  |
+| author_id | integer | not null, indexed, foreign key |
 | created_at | datetime | |
 | updated_at | datetime | |
 
+* index on `name, unique: true`
+* index on `author_id`
 * `author_id` references `users`
 
 ## `tags`
@@ -52,4 +53,6 @@
 | created_at | datetime | |
 | updated_at | datetime | |
 
+* index on `name, unique: true`
+* index on `note_id`
 * `note_id` references `notes`
