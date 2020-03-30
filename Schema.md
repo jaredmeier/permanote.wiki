@@ -14,8 +14,6 @@
 * index on `session_token, unique: true`
 
 * Has many `notes` through `notebooks`
-* Has many `tags` through `notes`
-
 
 ## `notebooks`
 | column  |  type | details |
