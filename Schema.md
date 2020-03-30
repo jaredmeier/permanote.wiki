@@ -11,7 +11,7 @@
 | updated_at | datetime | |
 
 * index on `username, unique: true`
-* index `session_token, unique: true`
+* index on `session_token, unique: true`
 
 * Has many `notes` through `notebooks`
 * Has many `tags` through `notes`
