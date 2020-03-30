@@ -12,7 +12,6 @@
 
 * index on `username, unique: true`
 * index on `session_token, unique: true`
-
 * Has many `notes` through `notebooks`
 
 ## `notebooks`
