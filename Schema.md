@@ -1,6 +1,6 @@
 # Database Schema | Evernote
 
-## Users
+## `users`
 | column  |  type | details |
 |---|---|---|
 | id  | integer  |  not null, primary key |
@@ -13,7 +13,7 @@
 * Has many notebooks
 * Has many notes through notebooks
 
-## Notes
+## `notes`
 | column  |  type | details |
 |---|---|---|
 | id  | integer  |  not null, primary key |
@@ -25,7 +25,7 @@
 
 * `notebook_id` references notebooks
 
-## Notebooks
+## `notebooks`
 | column  |  type | details |
 |---|---|---|
 | id  | integer  |  not null, primary key |
@@ -39,7 +39,7 @@
 Belongs to user
 Notebook has many notes
 
-## Tags
+## `tags`
 | column  |  type | details |
 |---|---|---|
 | id  | integer  |  not null, primary key |
