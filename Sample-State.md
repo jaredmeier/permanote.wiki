@@ -79,7 +79,8 @@
   errors: {
      tagForm: 'Tag name already exists',
      notebookForm: 'Notebook name already in use',
-     login: 'Invalid username or password'
+     loginForm: 'Invalid username or password',
+     newAccountForm: 'Username already exists'
   },
   session: { currentUserId: 5 }
 }
