@@ -57,20 +57,30 @@
           noteIds: [30]
         }
       },
-      tags: { id, name
-      }
-      note_tags: { id, noteId, tagId
+      tags: { 
+        8: {
+          id: 8,
+          name: 'gotta tweet'
+        },
+        9: {
+          id: 9,
+          name: 'inspired by dream'
+        }, 
+        15: {
+          id: 15,
+          name: 'low priority'
+        }
       }
    },
-
   ui: {
+    loading: true/false,
+    saving: true/false
   },
-
   errors: {
+     tagForm: 'Tag name already exists',
+     notebookForm: 'Notebook name already in use',
+     login: 'Invalid username or password'
   },
-
-  session: {
-      currentUserId: 1
-  }
+  session: { currentUserId: 1 }
 }
 ```
