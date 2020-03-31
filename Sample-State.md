@@ -81,6 +81,6 @@
      notebookForm: 'Notebook name already in use',
      login: 'Invalid username or password'
   },
-  session: { currentUserId: 1 }
+  session: { currentUserId: 5 }
 }
 ```
