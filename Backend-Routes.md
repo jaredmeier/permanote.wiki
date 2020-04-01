@@ -31,12 +31,5 @@
 * `DELETE /api/tags` - deletes tag
 
 ### `note_tags`
-* `GET /api/tags` - returns tags, filtered by data
-* `POST /api/tags` - creates tag
-* `PATCH /api/tags/:id` - edits tag
-* `DELETE /api/tags` - deletes tag
-
-
-
-CRUD
-Get Post Patch Delete
+* `POST /api/notes/:note_id/tags` - adds tag to note
+* `DELETE /api/notes/:note_id/tags/:id` - removes tag from note
