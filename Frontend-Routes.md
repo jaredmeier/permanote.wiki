@@ -14,7 +14,6 @@
 * /notes
   * Sidebar -- render list of all notes
   * NoteEditor -- render nothing/previously selected note
-  * Sidebar -- render list of all notes
 * /notebooks
   * NotebookIndex
 * /notebooks/:notebook_id/notes/:note_id
