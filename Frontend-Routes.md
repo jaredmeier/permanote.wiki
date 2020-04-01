@@ -11,16 +11,17 @@
   * SessionForm
 * /signup
   * SessionForm
-* /notebooks
-  * NotebookIndex
-* /notebooks/:notebook_id/notes
-  * Sidebar -- render list of notes in notebook
-  * NoteDetail - render first note in notebook
-* /notebooks/:notebook_id/notes/:note_id
-  * Sidebar -- render list of notes in notebook
-  * NoteDetail -- render selected note
 * /notes
   * Sidebar -- render list of all notes
-  * NoteDetail -- render selected/new note
+  * NoteEditor -- render nothing/previously selected note
+  * Sidebar -- render list of all notes
+* /notebooks
+  * NotebookIndex
+* /notebooks/:notebook_id/notes/:note_id
+  * Sidebar -- render list of notes in notebook
+  * NoteEditor -- render selected note
+
 
 _Note: Sidebar results can be filtered by tag query_
+
+_Questions: Can /notes/new and notebooks/:notebook_id/notes/new be handled by creating a new, blank note and rendering that in NoteEditor?_
