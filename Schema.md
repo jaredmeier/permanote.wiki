@@ -1,4 +1,4 @@
-# Database Schema | Evernote
+# Database Schema | Permanote
 
 ## `users`
 | column  |  type | details |
