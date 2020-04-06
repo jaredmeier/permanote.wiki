@@ -4,14 +4,15 @@
       users: { 
         5: { 
           id: 5,
-          username: "fifthelement",
+          email: "fifthelement@gmail.com",
+          full_name: "John Element",
           notebookIds: [7, 9], 
           noteIds: [11, 12], 
           tagIds: [8, 9]
         },
         15: { 
           id: 15,
-          username: "quixote",
+          email: "quixote@gmail.com",
           notebookIds: [23], 
           noteIds: [30], 
           tagIds: [15]
@@ -79,8 +80,8 @@
   errors: {
      tagForm: 'Tag name already exists',
      notebookForm: 'Notebook name already in use',
-     loginForm: 'Invalid username or password',
-     newAccountForm: 'Username already exists'
+     loginForm: 'Invalid email address or password',
+     newAccountForm: 'An account associated with this email address already exists'
   },
   session: { currentUserId: 5 }
 }
