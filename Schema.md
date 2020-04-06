@@ -4,13 +4,13 @@
 | column  |  type | details |
 |---|---|---|
 | id | integer | not null, primary key |
-| username | string | not null, unique, indexed  |
+| email | string | not null, unique, indexed  |
 | password_digest | string | not null |
 | session_token | string | not null, unique, indexed |
 | created_at | datetime | |
 | updated_at | datetime | |
 
-* index on `username, unique: true`
+* index on `email, unique: true`
 * index on `session_token, unique: true`
 * Has many `notes` through `notebooks`
 
