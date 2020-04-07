@@ -11,6 +11,8 @@
   * SessionForm
 * /signup
   * SessionForm
+* /demo
+  * DemoLogin -- logs in as demo user
 * /notes
   * Sidebar -- render list of all notes
   * NoteEditor -- render nothing/previously selected note
