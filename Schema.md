@@ -24,7 +24,7 @@
 | created_at | datetime | |
 | updated_at | datetime | |
 
-* index on `name, unique: true`
+* index on `[name, author_id], unique: true`
 * index on `author_id`
 * `author_id` references `users`
 
